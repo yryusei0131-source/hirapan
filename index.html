@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ひらぱん | 町の焼きたてパン屋</title>
+  <meta name="description" content="毎朝焼きたて。手づくりのパンとコーヒーをどうぞ。" />
+  <meta property="og:title" content="ひらぱん | 町の焼きたてパン屋" />
+  <meta property="og:description" content="毎朝焼きたて。手づくりのパンとコーヒーをどうぞ。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1511452885600-a3d2c9148a31?q=80&w=1200&auto=format&fit=crop" />
+  <meta name="theme-color" content="#7a5c3a" />
+  <style>
+    :root {
+      --bg: #fffaf3;
+      --fg: #1f1a17;
+      --accent: #7a5c3a; /* 焼き色ブラウン */
+      --accent-2: #e5d2b8; /* 小麦色 */
+      --card: #ffffff;
+      --muted: #6b5e53;
+      --ring: #c7a77f;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; color: var(--fg); background: var(--bg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ヘッダー */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,250,243,0.9); backdrop-filter: saturate(120%) blur(6px);
+      border-bottom: 1px solid #efe6d8;
+    }
+    .nav {
+      max-width: 1100px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.5px; }
+    .brand .logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), #b38459); display: grid; place-items: center; color: #fff; font-weight: 800; }
+    .nav a { padding: 8px 12px; border-radius: 10px; }
+    .nav a:hover { background: var(--accent-2); }
+    .nav .cta { background: var(--accent); color: #fff; }
+    .nav .cta:hover { filter: brightness(0.95); }
+
+    /* ヒーロー */
+    .hero { position: relative; }
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: url('https://image.jimcdn.com/app/cms/image/transf/none/path/s9ad86b5e89b63810/image/i97ef8799a93c89e6/version/1464044799/%E3%81%B2%E3%82%89%E3%81%B1%E3%82%93-%E6%AF%94%E8%89%AF-%E5%8C%97%E6%AF%94%E8%89%AF-%E5%8D%97%E5%B0%8F%E6%9D%BE-%E8%BF%91%E6%B1%9F%E8%88%9E%E5%AD%90-%E3%81%B2%E3%82%89%E3%81%B1%E3%82%93.jpg') center/cover no-repeat;
+      filter: brightness(0.65);
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 80px 20px 120px; color: #fff; }
+    .hero h1 { font-size: clamp(32px, 6vw, 56px); margin: 0 0 12px; }
+    .hero p { font-size: clamp(16px, 2.5vw, 20px); opacity: 0.95; }
+    .hero .buttons { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; border: 1.5px solid transparent; font-weight: 600; cursor: pointer; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.secondary { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.5); }
+
+    /* セクション共通 */
+    section { padding: 72px 20px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .eyebrow { color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; }
+    h2 { font-size: clamp(24px, 4.5vw, 36px); margin: 10px 0 16px; }
+    p.lead { color: #3b332c; font-size: 18px; margin: 0 0 18px; }
+
+    /* メニュー */
+    .cards { display: grid; grid-template-columns: repeat(1, 1fr); gap: 16px; }
+    @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr);} }
+    @media (min-width: 960px) { .cards { grid-template-columns: repeat(3, 1fr);} }
+    .card { background: var(--card); border: 1px solid #efe6d8; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,.03); display: flex; flex-direction: column; }
+    .card .thumb { aspect-ratio: 4/3; object-fit: cover; }
+    .card .body { padding: 16px; display: grid; gap: 6px; }
+    .price { margin-left: auto; font-weight: 700; color: var(--accent); }
+    .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .tag { display: inline-block; padding: 2px 8px; font-size: 12px; border-radius: 999px; background: #fff3d8; color: #8a6a2b; }
+
+    /* アバウト */
+    .about { display: grid; gap: 24px; align-items: center; }
+    @media (min-width: 900px) { .about { grid-template-columns: 1.15fr 1fr; } }
+    .about .panel { background: var(--card); border: 1px solid #efe6d8; border-radius: 20px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,.03); }
+
+    /* ギャラリー */
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 800px) { .gallery { grid-template-columns: repeat(4, 1fr);} }
+    .gallery img { border-radius: 14px; height: 160px; object-fit: cover; }
+
+    /* アクセス */
+    .access-grid { display: grid; gap: 18px; }
+    @media (min-width: 900px) { .access-grid { grid-template-columns: 1.2fr 1fr;} }
+    .info { background: var(--card); border: 1px solid #efe6d8; border-radius: 16px; padding: 18px; }
+    .info dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; margin: 0; }
+    .info dt { color: var(--muted); }
+
+    /* フッター */
+    footer { padding: 36px 20px; background: #f3eadc; border-top: 1px solid #e6d8c5; color: #51463d; }
+
+    /* フォーム */
+    form { display: grid; gap: 14px; }
+    label { font-weight: 600; }
+    input, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #e4d7c5; border-radius: 12px; background: #fff; outline: none; }
+    input:focus, textarea:focus { border-color: var(--ring); box-shadow: 0 0 0 4px rgba(199,167,127,0.18); }
+    textarea { min-height: 120px; resize: vertical; }
+
+    /* ユーティリティ */
+    .spacer { height: 18px; }
+    .center { text-align: center; }
+
+    /* スマホ対応 */
+    @media (max-width: 600px) {
+      .nav { flex-direction: column; gap: 8px; padding: 10px 8px; }
+      .brand { font-size: 18px; }
+      .links { display: flex; flex-wrap: wrap; gap: 6px; }
+      .nav a { padding: 8px 8px; font-size: 15px; }
+      .hero-inner { padding: 48px 8px 60px; }
+      h1, h2 { font-size: 22px !important; }
+      p.lead { font-size: 15px; }
+      section { padding: 38px 8px; }
+      .cards { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr; }
+      .gallery img { height: 120px; }
+      .about { grid-template-columns: 1fr !important; }
+      .access-grid { grid-template-columns: 1fr !important; }
+      .info dl { grid-template-columns: 1fr; }
+      .info dt { margin-top: 10px; }
+      form { gap: 10px; }
+      input, textarea { font-size: 15px; padding: 10px 10px; }
+      .btn { padding: 10px 14px; font-size: 15px; }
+      footer { padding: 24px 8px; font-size: 13px; }
+      #terms, #privacy { padding: 28px 8px 20px !important; }
+    }
+
+    /* 画面幅が狭いときのiframe（Google Map） */
+    @media (max-width: 600px) {
+      iframe[title="Google Map"] { height: 180px !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="グローバル">
+      <div class="brand">
+        <img src="https://image.jimcdn.com/app/cms/image/transf/none/path/s9ad86b5e89b63810/image/i9e0be214d721558c/version/1459969833/image.jpg" alt="ひらぱんロゴ" width="34" height="34" style="border-radius:10px;object-fit:cover;" />
+        ひらぱん
+      </div>
+      <div class="links">
+        <a href="#menu">メニュー</a>
+        <a href="#about">こだわり</a>
+        <a href="#access">アクセス</a>
+        <a href="#contact" class="cta">お問い合わせ</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" role="img" aria-label="焼きたてパンの背景画像">
+    <div class="hero-inner">
+      <h1>毎朝、焼きたて。<br/>やさしい香りを、あなたへ。</h1>
+      <p>天然酵母・国産小麦にこだわった、町の小さなベーカリー。コーヒーと一緒にどうぞ。</p>
+      <div class="buttons">
+        <a href="#menu" class="btn primary">人気のメニューを見る</a>
+        <a href="#access" class="btn secondary">営業時間・アクセス</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" aria-labelledby="menu-title">
+    <div class="container">
+      <span class="eyebrow">Menu</span>
+      <h2 id="menu-title">看板メニュー</h2>
+      <p class="lead">定番から季節限定まで。毎朝焼きたてをご用意しています。</p>
+      <div class="cards" role="list">
+        <!-- カード1 -->
+        <article class="card" role="listitem">
+          <img class="thumb" src="https://images.unsplash.com/photo-1549931319-bfacf12c0b6e?q=80&w=1200&auto=format&fit=crop" alt="バター香るクロワッサン" />
+          <div class="body">
+            <div class="row"><h3>クロワッサン</h3><div class="price">￥260</div></div>
+            <p>発酵バターを折り込んだサクサク食感。朝の定番です。</p>
+            <span class="tag">人気No.1</span>
+          </div>
+        </article>
+        <!-- カード2 -->
+        <article class="card" role="listitem">
+          <img class="thumb" src="https://images.unsplash.com/photo-1541599188778-cdc73298e8f8?q=80&w=1200&auto=format&fit=crop" alt="もっちり食パン" />
+          <div class="body">
+            <div class="row"><h3>湯種食パン</h3><div class="price">￥420</div></div>
+            <p>湯種製法でもちもちしっとり。サンドにもぴったり。</p>
+            <span class="tag">国産小麦</span>
+          </div>
+        </article>
+        <!-- カード3 -->
+        <article class="card" role="listitem">
+          <img class="thumb" src="https://images.unsplash.com/photo-1461009209120-103a8f9074ca?q=80&w=1200&auto=format&fit=crop" alt="季節のデニッシュ" />
+          <div class="body">
+            <div class="row"><h3>季節のデニッシュ</h3><div class="price">￥380</div></div>
+            <p>旬のフルーツを贅沢に。数量限定です。</p>
+            <span class="tag">季節限定</span>
+          </div>
+        </article>
+        <!-- カード4 -->
+        <article class="card" role="listitem">
+          <img class="thumb" src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1200&auto=format&fit=crop" alt="バゲット" />
+          <div class="body">
+            <div class="row"><h3>バゲット</h3><div class="price">￥320</div></div>
+            <p>外はパリッと、中はしっとり。食事のおともに。</p>
+          </div>
+        </article>
+        <!-- カード5 -->
+        <article class="card" role="listitem">
+          <img class="thumb" src="https://images.unsplash.com/photo-1540136465640-8b9d4d419b68?q=80&w=1200&auto=format&fit=crop" alt="クリームパン" />
+          <div class="body">
+            <div class="row"><h3>自家製クリームパン</h3><div class="price">￥260</div></div>
+            <p>卵のコクがやさしい自家製カスタード。</p>
+          </div>
+        </article>
+        <!-- カード6 -->
+        <article class="card" role="listitem">
+          <img class="thumb" src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=1200&auto=format&fit=crop" alt="シナモンロール" />
+          <div class="body">
+            <div class="row"><h3>シナモンロール</h3><div class="price">￥300</div></div>
+            <p>ふわっと香るシナモンとアイシングの相性抜群。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="container about">
+      <div class="panel">
+        <span class="eyebrow">About</span>
+        <h2 id="about-title">小さな工房から、毎朝焼きたてを</h2>
+        <p class="lead">天然酵母パン、菓子パン、惣菜パン、サンドイッチ、米粉パン、その他　いろいろなパンをつくっております。また、塩分が気になる方、健康志向な方に向けて減塩パンなどもおつくりしています。
+できる限りからだに安全で安心な材料を使用して焼いております。是非ご賞味ください。。</p>
+        <ul>
+          <li>国産小麦100%／北海道バター使用</li>
+          <li>天然酵母・長時間低温発酵で旨みを引き出す</li>
+          <li>保存料・合成着色料 不使用</li>
+        </ul>
+        <div class="spacer"></div>
+        <div class="info">
+          <dl>
+            <dt>営業時間</dt><dd>● 毎週日曜日　10：00  ～ 　※売切れ次第終了<br>
+            ☆平日（月曜日を除く）もパンを焼いています。ご入り用の方はご連絡ください！</dd>
+            <dt>お支払い</dt><dd>現金／各種クレジット／交通系IC</dd>
+          </dl>
+        </div>
+      </div>
+      <div>
+        <div class="gallery" aria-label="店内とパンの写真ギャラリー">
+          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=800&auto=format&fit=crop" alt="店内の様子" />
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop" alt="焼き上がりのパン" />
+          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d3feccf?q=80&w=800&auto=format&fit=crop" alt="バゲットの断面" />
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop" alt="デニッシュ" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" aria-labelledby="access-title">
+    <div class="container access-grid">
+      <div>
+        <span class="eyebrow">Access</span>
+        <h2 id="access-title">アクセス</h2>
+        <p class="lead">〒520-0503<br>滋賀県大津市北比良986‐13</p>
+        <div class="info" aria-label="アクセス情報">
+          <dl>
+            <dt>駐車場</dt><dd>お店の隣にあります</dd>
+            <dt>電話</dt><dd><a href="tel:08038059374" aria-label="電話番号 080-3805-9374">080-3805-9374</a></dd>
+            <dt>メール</dt><dd><a href="mailto:hiranoyuki2011@yahoo.co.jp">hiranoyuki2011@yahoo.co.jp</a></dd>
+          </dl>
+        </div>
+      </div>
+      <div>
+        <iframe title="Google Map" src="https://maps.google.com/maps?q=滋賀県大津市北比良986-13&t=&z=16&ie=UTF8&iwloc=&output=embed" style="width:100%; height:320px; border:0; border-radius:16px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <span class="eyebrow">Contact</span>
+      <h2 id="contact-title">お問い合わせ</h2>
+      <p class="lead">ご予約・大量注文・取材のご相談など、お気軽にご連絡ください。</p>
+      <form onsubmit="sendMessage(event)" aria-label="お問い合わせフォーム">
+        <div>
+          <label for="name">お名前</label>
+          <input id="name" name="name" required placeholder="山田 太郎" />
+        </div>
+        <div>
+          <label for="email">メール</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com" />
+        </div>
+        <div>
+          <label for="message">お問い合わせ内容</label>
+          <textarea id="message" name="message" required placeholder="内容をご記入ください"></textarea>
+        </div>
+        <button class="btn primary" type="submit">送信する</button>
+        <a class="btn secondary" href="mailto:hiranoyuki2011@yahoo.co.jp?subject=%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">メールアプリで開く</a>
+      </form>
+      <p id="formStatus" class="center" role="status" aria-live="polite" style="margin-top:10px"></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <small>&copy; <span id="year"></span> ひらぱん — All rights reserved.</small>
+        <div>
+          <a href="#terms" aria-label="利用規約">利用規約</a> ・ <a href="#privacy" aria-label="プライバシーポリシー">プライバシー</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 利用規約・プライバシーポリシー -->
+  <section id="terms" style="background:#fffaf3; padding:48px 20px 32px;">
+    <div class="container" style="max-width:800px;">
+      <h2>利用規約</h2>
+      <p>当店ウェブサイトをご利用いただく際は、以下の規約に同意いただいたものとみなします。</p>
+      <ul>
+        <li>本サイトの内容・画像等の無断転載・複製を禁じます。</li>
+        <li>掲載情報は予告なく変更される場合があります。</li>
+        <li>ご注文・お問い合わせは、正確な情報をご入力ください。</li>
+        <li>不正利用や迷惑行為が判明した場合、サービスの提供を停止することがあります。</li>
+      </ul>
+    </div>
+  </section>
+  <section id="privacy" style="background:#fffaf3; padding:32px 20px 48px;">
+    <div class="container" style="max-width:800px;">
+      <h2>プライバシーポリシー</h2>
+      <p>当店は、お客様の個人情報の保護に努めています。</p>
+      <ul>
+        <li>取得した個人情報は、お問い合わせ対応・ご注文管理の目的以外には利用しません。</li>
+        <li>法令に基づく場合を除き、第三者に提供することはありません。</li>
+        <li>個人情報の開示・訂正・削除をご希望の場合は、メールでご連絡ください。</li>
+      </ul>
+      <p>ご不明点は <a href="mailto:hiranoyuki2011@yahoo.co.jp">hiranoyuki2011@yahoo.co.jp</a> までご連絡ください。</p>
+    </div>
+  </section>
+
+  <script>
+    // 年表示
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // フォーム(デモ用): 実運用はバックエンドに接続してください
+    function sendMessage(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const body = document.getElementById('message').value.trim();
+      if(!name || !email || !body){ return; }
+      const status = document.getElementById('formStatus');
+      status.textContent = '送信しました。ありがとうございました！(デモ)';
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
